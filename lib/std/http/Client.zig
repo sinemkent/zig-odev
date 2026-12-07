@@ -1250,6 +1250,7 @@ pub const Request = struct {
         if (!keep_privileged_headers) {
             // When redirecting to a different domain, strip privileged headers.
             r.privileged_headers = &.{};
+            r.headers.authorization = .omit;
         }
 
         if (switch (head.status) {
